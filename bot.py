@@ -1,29 +1,45 @@
 import discord
+from discord.ext import commands
 
-# ayricaliklar (intents) değişkeni botun ayrıcalıklarını depolayacak
 intents = discord.Intents.default()
-# Mesajları okuma ayrıcalığını etkinleştirelim
 intents.message_content = True
-# client (istemci) değişkeniyle bir bot oluşturalım ve ayrıcalıkları ona aktaralım
-client = discord.Client(intents=intents)
 
-@client.event
+bot = commands.Bot(command_prefix='$', intents=intents)
+
+@bot.event
 async def on_ready():
-    print(f'{client.user} olarak giriş yaptık.')
+    print(f'{bot.user} olarak giriş yaptık')
 
-@client.event
-async def on_message(message):
-    if message.author == client.user:
-        return
-    if message.content.startswith('$merhaba'):
-        await message.channel.send("Selam!")
-    elif message.content.startswith('$bye'):
-        await message.channel.send("\U0001f642")
-    elif message.content.startswith('görevin nedir?'):
-        await message.channel.send("Ben sohbet asistanıyım! Sizinle sohbet edebilirim ve sorularınıza cevap verebilirim.")
-    elif message.content.startswith('peki her soruya cevap verebilir misin?'):
-        await message.channel.send("Eh! Daha yeni geliştirilmekteyim, oyüzden her soruya cevap veremem:D")    
-    else:
-        await message.channel.send(message.content)
+@bot.command()
+async def merhaba(ctx):
+    await ctx.send(f'Merhaba! Ben {bot.user}, bir Discord sohbet botuyum!')
 
-client.run("BOTUNUZUN TOKEN BURADA OLMALIDIR!")
+@bot.command()
+async def nasilsin(ctx):
+    await ctx.send('Ben iyiyim, teşekkür ederim! Siz nasılsınız?')
+
+@bot.command()
+async def İyiyim(ctx):
+    await ctx.send("Maaşallah! İyi olmanıza sevindim:)")
+
+@bot.command()
+async def kotuyum(ctx):
+    await ctx.send("Neden kötü hissediyorsunuz? Belki size yardımcı olabilirim.")
+
+@bot.command()
+async def oyun_oynarmisin(ctx):
+    await ctx.send("Ben bir botum, oyun oynayamam ama sizinle sohbet edebilirim!")
+
+@bot.command()
+async def bilgi_verirmisin(ctx):
+    bilgi =["Ronaldo'nun doğum tarihi: 5 Şubat 1985", 
+            "Messi'nin doğum tarihi: 24 Haziran 1987", 
+            "Neymar'ın doğum tarihi: 5 Şubat 1992"
+            "Beşiktaş en iyi taraftarıma sahip Türk futbol kulübüdür.",
+            "Beşiktaş; dürüst,hak yemeyen en iyi kulüptür",]
+
+@bot.command()
+async def heh(ctx, count_heh = 5):
+    await ctx.send("he" * count_heh)
+
+bot.run("GİZLİ TOKEN BURAYA")
